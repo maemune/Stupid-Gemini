@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>システム接続 | SingleFile App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome (アイコン用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMDJd7wT/eS4jGzR/hRITK1PzVpE1VjJd4U/sS/42bWpA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* フォント設定 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+JP:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #0F172A; /* slate-900 */
+        }
+        .view-content {
+            display: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- JavaScriptを使用してビューを切り替えるためのコンテナ -->
+    <div id="app-container">
+
+        <!-- ============================================== -->
+        <!-- 1. ログインビュー (サーバーアイコン・ログインID/PW中心のデザイン) -->
+        <!-- ============================================== -->
+        <section id="view-login" class="view-content flex items-center justify-center min-h-screen p-4 bg-slate-900">
+            <div class="w-full max-w-sm bg-slate-800 rounded-xl shadow-2xl p-8 space-y-8 border border-slate-700">
+                
+                <!-- サーバーアイコンとサーバー名 -->
+                <div class="text-center">
+                    <!-- サーバーアイコン -->
+                    <i class="fa-solid fa-server text-5xl text-indigo-500 mb-4 animate-pulse"></i>
+                    <!-- サーバー名 -->
+                    <h1 class="text-3xl font-extrabold text-white tracking-tight">System Connect</h1>
+                    <p class="text-slate-400 text-sm mt-2">認証情報を入力してください</p>
+                </div>
+                
+                <form id="login-form" class="space-y-4">
+                    
+                    <!-- ログインIDフィールド -->
+                    <div>
+                        <label for="loginId" class="block mb-2 text-sm font-medium text-slate-300">ログインID</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                            <input type="text" id="loginId" class="w-full bg-slate-900/80 border border-slate-700 text-slate-200 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block pl-10 p-2.5 placeholder-slate-600 transition-all" placeholder="ユーザー名またはID" required>
+                        </div>
+                    </div>
+
+                    <!-- パスワードフィールド -->
+                    <div>
+                        <label for="password" class="block mb-2 text-sm font-medium text-slate-300">パスワード</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+                            <input type="password" id="password" class="w-full bg-slate-900/80 border border-slate-700 text-slate-200 text-sm rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 block pl-10 p-2.5 placeholder-slate-600 transition-all" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center justify-end text-xs pt-2">
+                        <a href="#" class="text-indigo-400 hover:text-indigo-300">接続ヘルプ</a>
+                    </div>
+
+                    <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-800 font-bold rounded-lg text-sm px-5 py-3 text-center transition-all shadow-lg shadow-indigo-600/30 transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i> サーバーに接続
+                    </button>
+                    
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- 2. ダッシュボードビュー (既存の内容を保持) -->
+        <!-- ============================================== -->
+        <section id="view-dashboard" class="view-content hidden bg-slate-900 text-white min-h-screen">
+            <div class="flex flex-col md:flex-row h-screen">
+
+                <!-- サイドバー (Desktop) -->
+                <aside class="hidden md:block w-64 bg-slate-800 border-r border-slate-700 p-4 flex-shrink-0">
+                    <div class="text-xl font-bold text-white mb-6">SeaDollar</div>
+                    <nav class="space-y-2">
+                        <a href="#" class="flex items-center p-2 text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all hover:bg-indigo-700">
+                            <i class="fa-solid fa-gauge-high w-5 h-5 mr-3"></i>
+                            ダッシュボード
+                        </a>
+                        <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors">
+                            <i class="fa-solid fa-users w-5 h-5 mr-3"></i>
+                            チーム
+                        </a>
+                        <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors">
+                            <i class="fa-solid fa-calendar w-5 h-5 mr-3"></i>
+                            カレンダー
+                        </a>
+                        <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors">
+                            <i class="fa-solid fa-gear w-5 h-5 mr-3"></i>
+                            設定
+                        </a>
+                        <a href="#login" class="flex items-center p-2 text-sm font-medium text-red-400 rounded-lg hover:bg-slate-700 transition-colors" onclick="showView('#login')">
+                            <i class="fa-solid fa-right-from-bracket w-5 h-5 mr-3"></i>
+                            ログアウト
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- メインコンテンツ -->
+                <main class="flex-1 overflow-auto bg-slate-900">
+                    <!-- ヘッダー (モバイル用メニューボタンを含む) -->
+                    <header class="p-4 border-b border-slate-700 flex items-center justify-between md:justify-end bg-slate-800 md:bg-slate-900 sticky top-0 z-10">
+                        <button id="mobile-menu-toggle" class="md:hidden text-slate-300 p-2 rounded hover:bg-slate-700">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm font-medium text-slate-300 hidden sm:inline">User Name</span>
+                            <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white font-bold text-sm">U</div>
+                        </div>
+                    </header>
+
+                    <!-- ダッシュボードのレイアウト -->
+                    <div class="p-4 sm:p-6 lg:p-8">
+                        <h1 class="text-2xl font-bold text-white mb-6 border-b border-slate-700 pb-3">ダッシュボード</h1>
+                        
+                        <!-- グリッドレイアウト -->
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                            
+                            <!-- ToDoリストカード (index.htmlのmain content) -->
+                            <div class="lg:col-span-2 bg-slate-800 rounded-xl shadow-lg border border-slate-700 flex flex-col min-h-[400px]">
+                                <div class="p-4 border-b border-slate-700 flex items-center justify-between flex-shrink-0">
+                                    <h2 class="text-lg font-semibold text-white">今日のタスク</h2>
+                                    <span class="text-sm text-indigo-400">3/5 完了</span>
+                                </div>
+
+                                <!-- ToDoリスト本体 -->
+                                <div class="flex-1 overflow-y-auto p-4 space-y-2">
+                                    <!-- 未完了タスクの例 -->
+                                    <label class="flex items-start gap-3 p-2 hover:bg-slate-700 rounded cursor-pointer transition-colors border border-transparent hover:border-slate-600">
+                                        <input type="checkbox" class="mt-0.5 w-4 h-4 text-indigo-500 rounded border-slate-600 bg-slate-800 focus:ring-offset-slate-900">
+                                        <div class="min-w-0">
+                                            <span class="text-sm font-medium text-slate-200 block truncate">プロジェクトAの進捗レポート作成</span>
+                                            <span class="text-xs text-slate-400">期限: 15:00</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="flex items-start gap-3 p-2 hover:bg-slate-700 rounded cursor-pointer transition-colors border border-transparent hover:border-slate-600">
+                                        <input type="checkbox" class="mt-0.5 w-4 h-4 text-indigo-500 rounded border-slate-600 bg-slate-800 focus:ring-offset-slate-900">
+                                        <div class="min-w-0">
+                                            <span class="text-sm font-medium text-slate-200 block truncate">クライアントBと次週の打ち合わせ調整</span>
+                                            <span class="text-xs text-slate-400">未定</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <!-- 完了タスクの例 -->
+                                    <label class="flex items-start gap-3 p-2 hover:bg-slate-700 rounded cursor-pointer transition-colors border border-transparent hover:border-slate-600 opacity-60">
+                                        <input type="checkbox" checked class="mt-0.5 w-4 h-4 text-indigo-500 rounded border-slate-600 bg-slate-800 focus:ring-offset-slate-900" value="on">
+                                        <div class="min-w-0">
+                                            <span class="text-sm font-medium text-slate-400 line-through block truncate">メール整理と返信</span>
+                                            <span class="text-xs text-slate-500">完了</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="flex items-start gap-3 p-2 hover:bg-slate-700 rounded cursor-pointer transition-colors border border-transparent hover:border-slate-600 opacity-60">
+                                        <input type="checkbox" checked class="mt-0.5 w-4 h-4 text-indigo-500 rounded border-slate-600 bg-slate-800 focus:ring-offset-slate-900" value="on">
+                                        <div class="min-w-0">
+                                            <span class="text-sm font-medium text-slate-400 line-through block truncate">チームミーティング参加</span>
+                                            <span class="text-xs text-slate-500">完了</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-start gap-3 p-2 hover:bg-slate-700 rounded cursor-pointer transition-colors border border-transparent hover:border-slate-600 opacity-60">
+                                        <input type="checkbox" checked class="mt-0.5 w-4 h-4 text-indigo-500 rounded border-slate-600 bg-slate-800 focus:ring-offset-slate-900" value="on">
+                                        <div class="min-w-0">
+                                            <span class="text-sm font-medium text-slate-400 line-through block truncate">バックアップ</span>
+                                            <span class="text-xs text-slate-500">完了</span>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <!-- タスク追加フォーム -->
+                                <div class="p-4 border-t border-slate-700 bg-slate-800/50 flex-shrink-0">
+                                    <div class="flex gap-2">
+                                        <input type="text" placeholder="タスクを追加..." class="flex-1 bg-slate-900 border border-slate-700 rounded px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                                        <button class="bg-indigo-600 text-white rounded-lg w-10 h-10 flex items-center justify-center hover:bg-indigo-700 transition-colors shadow-md shadow-indigo-600/30">
+                                            <i class="fa-solid fa-plus text-base"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- サイド情報カード -->
+                            <div class="bg-slate-800 rounded-xl shadow-lg border border-slate-700 p-4 space-y-4">
+                                <h2 class="text-lg font-semibold text-white border-b border-slate-700 pb-2 mb-2">統計</h2>
+                                <div class="space-y-3">
+                                    <div class="bg-slate-700/50 p-3 rounded-lg flex justify-between items-center">
+                                        <span class="text-slate-300 text-sm">完了タスク (今週)</span>
+                                        <span class="text-xl font-bold text-indigo-400">18</span>
+                                    </div>
+                                    <div class="bg-slate-700/50 p-3 rounded-lg flex justify-between items-center">
+                                        <span class="text-slate-300 text-sm">残りのタスク</span>
+                                        <span class="text-xl font-bold text-red-400">7</span>
+                                    </div>
+                                    <div class="bg-slate-700/50 p-3 rounded-lg flex justify-between items-center">
+                                        <span class="text-slate-300 text-sm">総プロジェクト数</span>
+                                        <span class="text-xl font-bold text-emerald-400">4</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+            
+            <!-- モバイルメニューオーバーレイ -->
+            <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/60 z-30 hidden md:hidden" onclick="toggleMobileMenu()"></div>
+
+            <!-- モバイルサイドバー (drawer) -->
+            <div id="mobile-menu" class="fixed top-0 left-0 h-full w-64 bg-slate-800 border-r border-slate-700 z-40 transform -translate-x-full transition-transform duration-300 md:hidden p-4">
+                <div class="text-xl font-bold text-white mb-6 flex justify-between items-center">
+                    SeaDollar
+                    <button onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-xmark text-2xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-2">
+                    <a href="#" class="flex items-center p-2 text-sm font-semibold rounded-lg bg-indigo-600 text-white shadow-md shadow-indigo-600/30 transition-all hover:bg-indigo-700" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-gauge-high w-5 h-5 mr-3"></i>
+                        ダッシュボード
+                    </a>
+                    <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-users w-5 h-5 mr-3"></i>
+                        チーム
+                    </a>
+                    <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-calendar w-5 h-5 mr-3"></i>
+                        カレンダー
+                    </a>
+                    <a href="#" class="flex items-center p-2 text-sm font-medium text-slate-300 rounded-lg hover:bg-slate-700 transition-colors" onclick="toggleMobileMenu()">
+                        <i class="fa-solid fa-gear w-5 h-5 mr-3"></i>
+                        設定
+                    </a>
+                    <a href="#login" class="flex items-center p-2 text-sm font-medium text-red-400 rounded-lg hover:bg-slate-700 transition-colors" onclick="showView('#login'); toggleMobileMenu();">
+                        <i class="fa-solid fa-right-from-bracket w-5 h-5 mr-3"></i>
+                        ログアウト
+                    </a>
+                </nav>
+            </div>
+        </section>
+
+    </div> <!-- #app-container 終了 -->
+
+    <script>
+        // ビュー切り替えロジック
+        function showView(hash) {
+            // ハッシュが空または '#' の場合はデフォルトを #login に設定
+            let targetViewId = hash || window.location.hash || '#login';
+            targetViewId = targetViewId.startsWith('#') ? targetViewId : `#${targetViewId}`;
+            
+            // 例外処理: "#dashboard" のハッシュを #view-dashboard に変換
+            if (targetViewId === '#dashboard' || targetViewId === '#') {
+                targetViewId = '#view-dashboard';
+            } else if (targetViewId === '#login') {
+                targetViewId = '#view-login';
+            }
+            
+            // すべてのビューを非表示にする
+            document.querySelectorAll('.view-content').forEach(view => {
+                view.style.display = 'none';
+            });
+
+            // 対象のビューを表示する
+            const targetView = document.querySelector(targetViewId);
+            if (targetView) {
+                targetView.style.display = 'block';
+            } else {
+                // 対象のビューが見つからない場合は、ログイン画面を表示
+                document.getElementById('view-login').style.display = 'block';
+            }
+        }
+
+        // ログインフォームのダミー処理
+        function handleLogin(event) {
+            // フォーム送信のデフォルト動作をキャンセル
+            event.preventDefault(); 
+            
+            // ログインIDとパスワードを取得 (ダミーロジック)
+            const loginId = document.getElementById('loginId').value;
+            const password = document.getElementById('password').value;
+            
+            // 実際の認証処理の代わりに、成功したと仮定してダッシュボードに遷移
+            console.log(`Attempting login with ID: ${loginId} and Password: ${password.length} characters.`);
+
+            window.location.hash = '#dashboard';
+            showView('#dashboard');
+        }
+
+        // イベントリスナーの設定
+        window.addEventListener('hashchange', () => {
+            showView(window.location.hash);
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // フォームに処理を設定
+            const loginForm = document.getElementById('login-form');
+            if (loginForm) {
+                loginForm.addEventListener('submit', handleLogin);
+            }
+            
+            // 初期ビューの表示
+            showView(window.location.hash);
+        });
+
+        // モバイルメニューのトグル機能
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.contains('-translate-x-full');
+            if (isHidden) {
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenuOverlay.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenuOverlay.classList.add('hidden');
+            }
+        }
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', toggleMobileMenu);
+        }
+
+    </script>
+</body>
+</html>
